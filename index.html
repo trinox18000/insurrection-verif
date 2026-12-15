@@ -125,6 +125,7 @@ let f="all";
 const q=document.getElementById("q");
 const cat=document.getElementById("cat");
 cat.innerHTML+=D.sections.map((s,i)=>`<option value="${i}">${esc(s.name)}</option>`).join("");
+document.getElementById("secs").addEventListener("click",e=>{const a=e.target.closest("a.sec");if(!a)return;e.preventDefault();cat.value=String([...a.parentNode.children].indexOf(a));cat.dispatchEvent(new Event("change"))});
 cat.addEventListener("change",()=>{draw();window.scrollTo({top:document.querySelector(".tools").offsetTop,behavior:"smooth"})});
 // Commenter directement sur la page : envoye au formulaire Google, sans connexion.
 const POST=FORM.replace("/viewform","/formResponse");
